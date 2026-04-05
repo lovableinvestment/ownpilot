@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OwnPilot — Home Affordability Stress Test</title>
+  <meta name="description" content="Stress-test the real monthly cost of owning a home before taxes, insurance, and maintenance quietly bury your budget." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <section class="hero">
+      <p class="eyebrow">OwnPilot</p>
+      <h1>Know the real cost before a house quietly becomes a financial trap.</h1>
+      <p class="subcopy">
+        Mortgage is only part of the story. Stress-test taxes, insurance, utilities, maintenance, and future increases before you buy.
+      </p>
+      <div class="hero-points">
+        <span>Real monthly cost</span>
+        <span>5-year stress test</span>
+        <span>Plain-English risk rating</span>
+      </div>
+    </section>
+
+    <section class="card form-card">
+      <div class="section-head">
+        <h2>Run the stress test</h2>
+        <p>Use realistic numbers, not lender fantasy math.</p>
+      </div>
+      <form id="stressForm">
+        <div class="grid">
+          <label>
+            Home price
+            <input type="number" id="homePrice" value="350000" min="0" step="1000" required />
+          </label>
+          <label>
+            Down payment
+            <input type="number" id="downPayment" value="70000" min="0" step="1000" required />
+          </label>
+          <label>
+            Interest rate (%)
+            <input type="number" id="interestRate" value="6.75" min="0" step="0.01" required />
+          </label>
+          <label>
+            Loan term (years)
+            <input type="number" id="loanTerm" value="30" min="1" step="1" required />
+          </label>
+          <label>
+            Annual property tax
+            <input type="number" id="propertyTax" value="4800" min="0" step="100" required />
+          </label>
+          <label>
+            Annual insurance
+            <input type="number" id="insurance" value="2200" min="0" step="100" required />
+          </label>
+          <label>
+            Monthly HOA
+            <input type="number" id="hoa" value="0" min="0" step="10" required />
+          </label>
+          <label>
+            Monthly utilities estimate
+            <input type="number" id="utilities" value="350" min="0" step="10" required />
+          </label>
+          <label>
+            Monthly maintenance reserve
+            <input type="number" id="maintenance" value="300" min="0" step="10" required />
+          </label>
+          <label>
+            Gross monthly income
+            <input type="number" id="income" value="7500" min="1" step="100" required />
+          </label>
+          <label>
+            Property tax growth (%)
+            <input type="number" id="taxGrowth" value="4" min="0" step="0.1" required />
+          </label>
+          <label>
+            Insurance growth (%)
+            <input type="number" id="insuranceGrowth" value="8" min="0" step="0.1" required />
+          </label>
+        </div>
+        <button type="submit">Stress test this home</button>
+      </form>
+    </section>
+
+    <section id="results" class="card results hidden">
+      <div class="section-head">
+        <h2>Your results</h2>
+        <p>What the monthly burden looks like now — and after cost drift kicks in.</p>
+      </div>
+      <div class="results-grid">
+        <div>
+          <span>Mortgage payment</span>
+          <strong id="mortgagePayment">—</strong>
+        </div>
+        <div>
+          <span>Real monthly cost</span>
+          <strong id="realMonthlyCost">—</strong>
+        </div>
+        <div>
+          <span>Housing % of income</span>
+          <strong id="housingRatio">—</strong>
+        </div>
+        <div>
+          <span>Risk rating</span>
+          <strong id="riskRating">—</strong>
+        </div>
+        <div>
+          <span>Year 3 monthly estimate</span>
+          <strong id="year3Cost">—</strong>
+        </div>
+        <div>
+          <span>Year 5 monthly estimate</span>
+          <strong id="year5Cost">—</strong>
+        </div>
+      </div>
+      <p id="riskMessage" class="risk-message"></p>
+    </section>
+
+    <section class="card footer-card">
+      <h3>What this is for</h3>
+      <p>
+        OwnPilot is for people trying to avoid getting blindsided by the true cost of homeownership. It is not a lender pre-approval toy. It is a financial stress test.
+      </p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
